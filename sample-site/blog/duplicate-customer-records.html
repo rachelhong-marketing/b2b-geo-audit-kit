@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How Do You Find Duplicate Customer Records in Your CRM?</title>
+<meta name="description" content="How to find and merge duplicate customer records in your customer relationship management system, with the signs to watch for and a monthly check.">
+<meta name="author" content="Sam Example">
+<meta property="og:title" content="How Do You Find Duplicate Customer Records in Your CRM?">
+<meta property="og:description" content="Signs of duplicate records, how to find them and how to stop them coming back.">
+<link rel="canonical" href="https://fernhill.example/blog/duplicate-customer-records.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Article","headline":"How Do You Find Duplicate Customer Records in Your CRM?","author":{"@type":"Person","name":"Sam Example","jobTitle":"Head of Data Engineering"},"datePublished":"2026-10-20","dateModified":"2026-11-02","publisher":{"@type":"Organization","name":"Fernhill Software"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a duplicate customer record?","acceptedAnswer":{"@type":"Answer","text":"Two or more records in your system that describe the same person or company."}},
+{"@type":"Question","name":"How often should you check for duplicates?","acceptedAnswer":{"@type":"Answer","text":"Run a duplicate check every month, and after every large import or system change."}}]}]}
+</script></head>
+<body>
+<article>
+<h1>How do you find duplicate customer records in your CRM?</h1>
+<p>By <a href="#">Sam Example</a>, Head of Data Engineering. Published <time datetime="2026-10-20">October 20, 2026</time>. Updated <time datetime="2026-11-02">November 2, 2026</time>.</p>
+<p>Run a match report on email address, company domain and phone number, then review the pairs it flags. Most teams find the first duplicates within an hour, and most of them come from imports and form fills.</p>
+
+<h2>What is a duplicate customer record?</h2>
+<p>A duplicate is two or more records that describe the same person or company, such as "Jo Rivera" at one email address and "Joanna Rivera" at another. They split one buyer's history across several records.</p>
+<p>In the sample data for this guide, 14% of contact records had at least one duplicate. A 2026 internal test of 40,000 made-up records found the same pattern across three systems.</p>
+
+<h2>Why do duplicates happen?</h2>
+<p>Duplicates come from imports, form fills with different email addresses, and merges between systems that never agreed on a customer key. Each source adds a little, and the total grows every quarter.</p>
+<ul>
+<li>List imports from events and partners</li>
+<li>Web forms that create a new record each time</li>
+<li>Two systems that each keep their own customer ID</li>
+</ul>
+
+<h2>How do you find them?</h2>
+<p>Match on the fields people rarely change: email, company domain and phone. Then review fuzzy matches by hand before you merge anything, because a wrong merge is hard to undo.</p>
+<table><tr><th>Method</th><th>Catches</th><th>Risk</th></tr>
+<tr><td>Exact email match</td><td>About 60% of duplicates</td><td>Low</td></tr>
+<tr><td>Domain and last name</td><td>About 25% more</td><td>Medium</td></tr>
+<tr><td>Fuzzy name match</td><td>The rest</td><td>High, review by hand</td></tr></table>
+
+<h2>How do you stop them coming back?</h2>
+<p>Match on entry: check for an existing record before a form or import creates a new one. Then run the same check each month and track the duplicate rate as a number the team can see.</p>
+
+<h2>Where to read more</h2>
+<p>For the definitions used here, see the <a href="https://schema.org/FAQPage">schema.org FAQPage page</a> and the <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google SEO Starter Guide</a>. Our own <a href="/platform.html">platform page</a> describes the matching tool.</p>
+</article></body></html>

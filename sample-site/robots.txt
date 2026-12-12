@@ -1,0 +1,11 @@
+# Sample robots.txt for the made-up company Fernhill Software
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+Sitemap: https://fernhill.example/sitemap.xml
