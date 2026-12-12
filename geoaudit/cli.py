@@ -7,9 +7,9 @@ from datetime import date
 from . import checks, fetch, parse, report, strategy
 
 
-def audit(folder=None, urls=None):
+def audit(folder=None, urls=None, base=None):
     if folder:
-        pages, robots_text, sitemap, llms = fetch.from_folder(folder)
+        pages, robots_text, sitemap, llms = fetch.from_folder(folder, base) if base else fetch.from_folder(folder)
         label = os.path.basename(os.path.normpath(folder))
     else:
         pages, robots_text, sitemap, llms = fetch.from_urls(urls)
@@ -38,6 +38,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("audit", help="audit a folder of HTML files, or URLs you have permission to audit")
     a.add_argument("target", nargs="+", help="a folder, or one or more https URLs on the same site")
+    a.add_argument("--base-url", help="for a folder: the live address the folder is published at, so links are read correctly")
     a.add_argument("--out", help="write the report to this file")
     st = sub.add_parser("strategy", help="audit the content strategy: question coverage, competing pages, stale pages, funnel balance")
     st.add_argument("folder", help="a folder of HTML files")
@@ -59,7 +60,7 @@ def main(argv=None):
         return
     if args.cmd == "audit":
         t = args.target
-        text = audit(folder=t[0]) if os.path.isdir(t[0]) else audit(urls=t)
+        text = audit(folder=t[0], base=args.base_url) if os.path.isdir(t[0]) else audit(urls=t)
         if args.out:
             os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
             with open(args.out, "w", encoding="utf-8") as fh:

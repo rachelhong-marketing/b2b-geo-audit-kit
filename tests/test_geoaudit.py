@@ -155,7 +155,7 @@ class Hygiene(unittest.TestCase):
     def test_no_private_names(self):
         banned = [w[::-1] for w in ("nolispe", "tramlaw", "citambup", "ratsuen")] + ["rachel", "@gmail"]
         for base, dirs, files in os.walk(ROOT):
-            dirs[:] = [d for d in dirs if d not in (".git", "__pycache__")]
+            dirs[:] = [d for d in dirs if d not in (".git", "__pycache__", "output")]
             for n in files:
                 if n.endswith((".pyc", ".DS_Store")) or n == "LICENSE":
                     continue

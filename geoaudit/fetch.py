@@ -10,7 +10,7 @@ from . import robots as rb
 UA = "geoaudit/0.1 (readiness audit; contact the site owner who ran it)"
 
 
-def from_folder(folder):
+def from_folder(folder, base="https://fernhill.example/"):
     """Return (pages, robots_text, has_sitemap, has_llms). pages = [(url, html)]."""
     pages = []
     for root, _, files in os.walk(folder):
@@ -19,7 +19,7 @@ def from_folder(folder):
                 path = os.path.join(root, name)
                 rel = os.path.relpath(path, folder).replace(os.sep, "/")
                 with open(path, encoding="utf-8") as fh:
-                    pages.append(("https://fernhill.example/" + rel, fh.read()))
+                    pages.append((base.rstrip("/") + "/" + rel, fh.read()))
 
     def read(n):
         p = os.path.join(folder, n)
