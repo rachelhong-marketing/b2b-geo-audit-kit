@@ -3,22 +3,25 @@
 These are readiness checks. No search engine or AI tool publishes its ranking or citation rules, so a good score does not promise a ranking or a citation.
 Measure the result separately by testing the same buyer questions each month.
 
-**Overall readiness: 66 out of 100**
+**Overall readiness: 80 out of 100**
 
 | Area | Score |
 |---|---|
-| Access | 47 |
-| Answers | 73 |
-| Markup | 68 |
-| Trust | 75 |
-| Basics | 73 |
+| Access | 63 |
+| Answers | 88 |
+| Markup | 76 |
+| Trust | 87 |
+| Basics | 89 |
 
 ## Pages
 
 | Page | Score | Fails | Warnings |
 |---|---|---|---|
 | https://fernhill.example/platform.html | 31 | 4 | 11 |
+| https://fernhill.example/blog/crm-migration-checklist.html | 76 | 2 | 2 |
 | https://fernhill.example/blog/duplicate-customer-records.html | 100 | 0 | 0 |
+| https://fernhill.example/blog/duplicate-records-guide.html | 97 | 0 | 1 |
+| https://fernhill.example/blog/what-is-data-quality.html | 97 | 0 | 1 |
 
 ## Site-wide
 
@@ -45,10 +48,28 @@ Measure the result separately by testing the same buyer questions each month.
 - **WARN** No visible or marked-up date. Fix: Show a published and updated date.
 - **WARN** 0 outside source(s) linked. Fix: Link to the original source for each statistic.
 
+## https://fernhill.example/blog/crm-migration-checklist.html
+
+- **FAIL** Only 89 words are in the HTML. The content may load with JavaScript, which many crawlers do not run. Fix: Put the main text in the HTML the server sends, not only in scripts.
+- **FAIL** No structured data (JSON-LD). Fix: Add Article (or BlogPosting) markup, plus FAQPage if the page has a Q and A block.
+- **WARN** No subheading reads as a question. Fix: Rewrite subheadings as buyer questions, for example 'How do duplicate records happen?'
+- **WARN** 0 outside source(s) linked. Fix: Link to the original source for each statistic.
+- **PASS** No tag blocks indexing or quoting.
+- **PASS** A canonical link is set.
+- **PASS** Title is 56 characters.
+- **PASS** Meta description length is fine.
+- **PASS** Exactly one H1.
+- **PASS** Headings step down in order.
+- **PASS** 2 of 2 sections open with a short, direct answer.
+- **PASS** The page has a list or table and specific numbers, which are easy to quote.
+- **PASS** Open Graph title and description are set.
+- **PASS** An author is named.
+- **PASS** A publish or update date is present.
+
 ## https://fernhill.example/blog/duplicate-customer-records.html
 
 - **PASS** No tag blocks indexing or quoting.
-- **PASS** 320 words of text are in the HTML itself.
+- **PASS** 329 words of text are in the HTML itself.
 - **PASS** A canonical link is set.
 - **PASS** Title is 55 characters.
 - **PASS** Meta description length is fine.
@@ -60,6 +81,44 @@ Measure the result separately by testing the same buyer questions each month.
 - **PASS** Structured data found: Article, FAQPage, Organization.
 - **PASS** Article markup has headline, date and author.
 - **PASS** FAQ markup has 2 complete question and answer pair(s).
+- **PASS** Open Graph title and description are set.
+- **PASS** An author is named.
+- **PASS** A publish or update date is present.
+- **PASS** 2 outside sources are linked.
+
+## https://fernhill.example/blog/duplicate-records-guide.html
+
+- **WARN** Only 128 words are in the HTML. Thin pages are harder to quote. Fix: Add the substance: definitions, steps, numbers, a short FAQ.
+- **PASS** No tag blocks indexing or quoting.
+- **PASS** A canonical link is set.
+- **PASS** Title is 50 characters.
+- **PASS** Meta description length is fine.
+- **PASS** Exactly one H1.
+- **PASS** Headings step down in order.
+- **PASS** 2 of 2 subheadings are questions.
+- **PASS** 2 of 2 sections open with a short, direct answer.
+- **PASS** The page has a list or table and specific numbers, which are easy to quote.
+- **PASS** Structured data found: Article.
+- **PASS** Article markup has headline, date and author.
+- **PASS** Open Graph title and description are set.
+- **PASS** An author is named.
+- **PASS** A publish or update date is present.
+- **PASS** 2 outside sources are linked.
+
+## https://fernhill.example/blog/what-is-data-quality.html
+
+- **WARN** Only 134 words are in the HTML. Thin pages are harder to quote. Fix: Add the substance: definitions, steps, numbers, a short FAQ.
+- **PASS** No tag blocks indexing or quoting.
+- **PASS** A canonical link is set.
+- **PASS** Title is 49 characters.
+- **PASS** Meta description length is fine.
+- **PASS** Exactly one H1.
+- **PASS** Headings step down in order.
+- **PASS** 2 of 2 subheadings are questions.
+- **PASS** 2 of 2 sections open with a short, direct answer.
+- **PASS** The page has a list or table and specific numbers, which are easy to quote.
+- **PASS** Structured data found: Article.
+- **PASS** Article markup has headline, date and author.
 - **PASS** Open Graph title and description are set.
 - **PASS** An author is named.
 - **PASS** A publish or update date is present.

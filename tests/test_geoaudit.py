@@ -3,7 +3,9 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from geoaudit import checks, cli, fetch, parse, robots  # noqa: E402
+from datetime import date  # noqa: E402
+
+from geoaudit import checks, cli, fetch, parse, robots, strategy  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 SAMPLE = os.path.join(ROOT, "sample-site")
@@ -103,6 +105,50 @@ class Report(unittest.TestCase):
         self.assertIn("Overall readiness", text)
         self.assertIn("## Fix first", text)
         self.assertIn("does not promise a ranking or a citation", text)
+
+
+DATA = os.path.join(ROOT, "sample-data")
+
+
+def strat():
+    pages = [parse.Page(u, h) for u, h in fetch.from_folder(SAMPLE)[0]]
+    findings = {p.url: checks.page_checks(p) for p in pages}
+    q = strategy.read_csv(os.path.join(DATA, "questions.csv"))
+    inv = strategy.read_csv(os.path.join(DATA, "inventory.csv"))
+    return strategy.analyze(pages, findings, q, inv, date(2026, 12, 12))
+
+
+class Strategy(unittest.TestCase):
+    def test_tokens_drop_stop_words_and_plurals(self):
+        self.assertEqual(strategy.tokens("How do the records work?"), {"record", "work"})
+
+    def test_migrate_and_migration_match(self):
+        self.assertEqual(strategy.tokens("migrate"), strategy.tokens("migration"))
+
+    def test_statuses(self):
+        res = {r["question"]: r for r in strat()["results"]}
+        self.assertEqual(res["How do you find duplicate customer records in your CRM?"]["status"], "Covered")
+        self.assertEqual(res["How much do duplicate records cost a B2B company?"]["status"], "Gap")
+        self.assertEqual(res["How do you choose a data matching tool?"]["status"], "Gap")
+
+    def test_competing_pages_are_flagged(self):
+        res = {r["question"]: r for r in strat()["results"]}
+        self.assertTrue(res["How do you find duplicate customer records in your CRM?"]["competing"])
+
+    def test_stale_and_orphan_pages(self):
+        a = strat()
+        self.assertTrue(any("what-is-data-quality" in u for u in a["stale"]))
+        self.assertTrue(any("crm-migration-checklist" in u for u in a["orphans"]))
+
+    def test_report_lists_actions(self):
+        text = strategy.render(strat(), "sample")
+        self.assertIn("## Do next", text)
+        self.assertIn("Write a page", text)
+        self.assertIn("Merge or differentiate", text)
+
+    def test_cli_strategy_runs(self):
+        text = cli.audit_strategy(SAMPLE, os.path.join(DATA, "questions.csv"), os.path.join(DATA, "inventory.csv"), date(2026, 12, 12))
+        self.assertIn("Question coverage", text)
 
 
 class Hygiene(unittest.TestCase):

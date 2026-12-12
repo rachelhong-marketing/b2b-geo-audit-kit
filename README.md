@@ -1,6 +1,6 @@
 # B2B GEO Audit Kit
 
-A readiness audit for SEO (search engine optimization), AEO (answer engine optimization) and GEO (generative engine optimization). It checks whether search engines and AI tools can reach a B2B web page, find a direct answer on it, read its markup and trust it. A Claude skill explains the results and rewrites the weak sections.
+A readiness audit, at two levels, for SEO (search engine optimization), AEO (answer engine optimization) and GEO (generative engine optimization). It checks whether search engines and AI tools can reach a B2B web page, find a direct answer on it, read its markup and trust it. The **page audit** checks single pages and site access. The **strategy audit** looks at the whole content plan: which buyer questions have a page, which pages compete, which are stale or unlinked, and whether the funnel is balanced. A Claude skill explains the results and rewrites the weak sections.
 
 All data here is made up. Fernhill Software is a fictional company that sells a data quality platform. The sample site in `sample-site/` has one well-built page and one weak page, so you can see both results.
 
@@ -11,10 +11,11 @@ Python 3 only, no packages to install.
 ```
 python3 -m geoaudit audit sample-site
 python3 -m geoaudit audit sample-site --out output/audit.md
+python3 -m geoaudit strategy sample-site --questions sample-data/questions.csv --inventory sample-data/inventory.csv --out output/strategy.md
 python3 -m unittest discover -s tests
 ```
 
-The first command prints a markdown report. [An example is in docs/example-report.md](docs/example-report.md).
+The first command prints the page audit. Examples: [page audit](docs/example-report.md) and [strategy audit](docs/example-strategy-report.md).
 
 To audit a live site you own or have permission to audit, give it one or more page URLs on the same site: `python3 -m geoaudit audit https://example.com/page-1 https://example.com/page-2`. It fetches slowly, reads robots.txt first and stops if the site disallows it.
 
@@ -30,6 +31,22 @@ To audit a live site you own or have permission to audit, give it one or more pa
 
 Blocking AI **training** crawlers (such as GPTBot) is shown as information, not a failure. It is a policy choice and does not by itself remove you from AI answers. `llms.txt` is also information only, because no major AI tool has confirmed it uses it.
 
+## The strategy audit
+
+It reads three things: your pages, a list of the buyer questions you want to be found for (`question, stage, priority`), and optionally your content inventory (`url, title, stage, publish_date, visits, conversions, promotion_spend, channel`, the same file the Content Strategy Assistant uses).
+
+| It reports | How |
+|---|---|
+| Question coverage | Each buyer question is marked covered, partly covered or no page, by matching its words against each page's title and headings |
+| Competing pages | Two or more pages that both answer the same question, so AI tools and search engines have to pick one |
+| Pages not ready to quote | A page that answers a target question but scores low on the page audit |
+| Stale pages | Not updated in over a year (the date comes from the page's markup, then the inventory) |
+| Unlinked pages | Pages with no internal link pointing at them |
+| Funnel balance | Pages, questions and covered questions at the top, middle and bottom of the funnel |
+| Do next | A ranked list: write, add a section, merge, fix, refresh, link |
+
+Matching is a word-overlap heuristic, so it will sometimes miss a page that answers a question in different words, or match one loosely. Read the matches before acting on them.
+
 ## What this does not promise
 
 No search engine or AI tool publishes its ranking or citation rules. These checks follow common recommendations and make a page easier to find and quote. A high score does not guarantee a ranking or a citation. To measure results, test the same buyer questions each month in ChatGPT, Perplexity, Google AI Overviews, Claude and Microsoft Copilot, and log what happens. The [Content Strategy Assistant](https://github.com/rachelhong-marketing/b2b-content-strategy-assistant) in the same toolkit has a citation log and report for that.
@@ -40,16 +57,18 @@ No search engine or AI tool publishes its ranking or citation rules. These check
 
 ## How it relates to the rest of the toolkit
 
-The [Content Strategy Assistant](https://github.com/rachelhong-marketing/b2b-content-strategy-assistant) checks a **draft** before you publish. This kit audits **published pages and site access** after. Use the first to write well and this one to confirm the live page can be reached and read.
+The [Content Strategy Assistant](https://github.com/rachelhong-marketing/b2b-content-strategy-assistant) finds topics and checks a **draft** before you publish. This kit audits what is **published** and how the whole plan holds together. They share one file format on purpose: the same content inventory CSV goes into both, and the buyer questions can come from the assistant's audience research. Keep them as two tools, because one works before you publish and the other after.
 
 ## Files
 
 ```
-geoaudit/                 the checker (parse, checks, robots, fetch, report, cli)
-sample-site/              a made-up Fernhill Software site: a strong page, a weak page, robots.txt, sitemap.xml
-tests/test_geoaudit.py    17 tests, including one that scans the repo for private names
+geoaudit/                 the checker (parse, checks, robots, fetch, report, strategy, cli)
+sample-site/              a made-up Fernhill Software site: five pages of different quality, robots.txt, sitemap.xml
+sample-data/              made-up buyer questions and content inventory for the strategy audit
+tests/test_geoaudit.py    24 tests, including one that scans the repo for private names
 .claude/skills/geo-audit/ the Claude skill
-docs/example-report.md    the report the tool produces for the sample site
+docs/example-report.md    the page audit for the sample site
+docs/example-strategy-report.md  the strategy audit for the sample site
 ```
 
 MIT license.

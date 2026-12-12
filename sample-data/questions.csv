@@ -1,0 +1,9 @@
+question,stage,priority
+What is customer data quality?,top,medium
+How do you find duplicate customer records in your CRM?,middle,high
+How do you migrate CRM data without creating duplicates?,bottom,high
+How much do duplicate records cost a B2B company?,top,high
+What is a golden customer record?,middle,medium
+How do you choose a data matching tool?,bottom,high
+How do you measure customer data quality?,middle,medium
+How do you stop duplicate records coming back?,middle,medium
