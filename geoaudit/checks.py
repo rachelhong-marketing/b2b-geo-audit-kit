@@ -3,6 +3,8 @@
 These follow common recommendations. No search engine or AI tool publishes its ranking or citation rules,
 so a pass is a readiness signal, not a promise of a ranking or a citation."""
 import re
+
+from .parse import word_count
 from collections import namedtuple
 from urllib.parse import urlparse
 
@@ -11,6 +13,7 @@ from . import robots as rb
 Finding = namedtuple("Finding", "id category status message fix weight")
 
 CATEGORIES = ["Access", "Answers", "Markup", "Trust", "Basics"]
+QUESTION_CJK = re.compile(r"(吗|如何|怎么|怎样|为什么|为何|什么|哪些|哪个|是否|多少|[?？]$)")
 QUESTION_START = re.compile(r"(?i)^(what|how|why|when|where|which|who|can|should|does|do|is|are|will)\b")
 
 
@@ -85,7 +88,7 @@ def page_checks(page):
     # Answers
     subs = [t for lvl, t in heads if lvl in (2, 3)]
     if subs:
-        q = [t for t in subs if t.rstrip().endswith("?") or QUESTION_START.match(t)]
+        q = [t for t in subs if t.rstrip().endswith(("?", "？")) or QUESTION_START.match(t) or QUESTION_CJK.search(t)]
         share = len(q) / len(subs)
         if share >= 0.3:
             out.append(_f("question-headings", "Answers", "pass", f"{len(q)} of {len(subs)} subheadings are questions.", weight=2))
@@ -103,7 +106,7 @@ def page_checks(page):
                 total += 1
                 for tag2, text in blocks[i + 1:]:
                     if tag2 == "p":
-                        n = len(text.split())
+                        n = word_count(text)
                         if 12 <= n <= 70:
                             good += 1
                         break

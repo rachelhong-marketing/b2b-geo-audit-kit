@@ -7,6 +7,15 @@ SKIP = {"script", "style", "noscript", "template", "svg"}
 BLOCKS = {"h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "table"}
 
 
+CJK = re.compile(r"[\u3400-\u9fff\uf900-\ufaff\u3040-\u30ff\uac00-\ud7af]")
+
+
+def word_count(text):
+    """Words for spaced languages; for Chinese, Japanese and Korean, about 1.7 characters make a word."""
+    cjk = len(CJK.findall(text))
+    return len(CJK.sub(" ", text).split()) + round(cjk / 1.7)
+
+
 class Page:
     def __init__(self, url, html):
         self.url = url
@@ -36,7 +45,7 @@ class Page:
 
     @property
     def words(self):
-        return len(self.text.split())
+        return word_count(self.text)
 
     def headings(self):
         return [(int(t[1]), x) for t, x in self.blocks if re.fullmatch(r"h[1-6]", t)]

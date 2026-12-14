@@ -151,6 +151,19 @@ class Strategy(unittest.TestCase):
         self.assertIn("Question coverage", text)
 
 
+class CJK(unittest.TestCase):
+    def test_chinese_text_is_counted_by_characters(self):
+        from geoaudit.parse import word_count
+        self.assertGreater(word_count("我最近在用AI搭一套做营销的工具" * 40), 200)
+        self.assertEqual(word_count("one two three"), 3)
+
+    def test_chinese_question_headings_are_recognized(self):
+        from geoaudit.checks import QUESTION_CJK
+        self.assertTrue(QUESTION_CJK.search("怎么写一份美国简历"))
+        self.assertTrue(QUESTION_CJK.search("简历要不要写summary？"))
+        self.assertFalse(QUESTION_CJK.search("我的求职经历"))
+
+
 class Hygiene(unittest.TestCase):
     def test_no_private_names(self):
         banned = [w[::-1] for w in ("nolispe", "tramlaw", "citambup", "ratsuen")] + ["rachel", "@gmail"]
